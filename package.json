@@ -5,7 +5,10 @@
   "type": "module",
   "overrides": {
     "nf3": "0.3.17",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.10",
+    "js-yaml": "4.3.3",
+    "flatted": "3.5.0",
+    "seroval": "1.8.6"
   },
   "scripts": {
     "dev": "node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 8000",
