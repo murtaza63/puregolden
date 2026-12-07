@@ -127,7 +127,7 @@ async function gatePost(
   if (!base) {
     throw new Error(
       "cannot resolve gate host (missing x-forwarded-host/host on the server request); " +
-        "open the app through the gated public URL so the gate can proxy and inject credentials",
+      "open the app through the gated public URL so the gate can proxy and inject credentials",
     );
   }
 
@@ -278,7 +278,9 @@ function tokenIdentityKey(token: string): string {
             .digest("base64url");
         }
       }
-    } catch {}
+    } catch {
+      return createHash("sha256").update(token).digest("base64url");
+    }
   }
   return createHash("sha256").update(token).digest("base64url");
 }
