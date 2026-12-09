@@ -8,9 +8,10 @@ import type { Service } from "@/data/services";
 const orgId = `${SITE_URL}/#organization`;
 const siteId = `${SITE_URL}/#website`;
 
+
 export function organizationSchema() {
   return {
-    "@type": ["Organization", "LocalBusiness", "HomeAndConstructionBusiness"],
+    "@type": "LocalBusiness",
     "@id": orgId,
     name: company.legalName,
     alternateName: [company.brand, company.short],
@@ -18,8 +19,10 @@ export function organizationSchema() {
     email: company.email,
     telephone: company.phones[0].e164,
     image: `${SITE_URL}/images/hero.jpg`,
-    logo: `${SITE_URL}/favicon.svg`,
-    priceRange: company.priceRange,
+
+    // Replace with your actual crawlable square company logo URL.
+    // Google recommends a high-quality logo image.
+
     address: {
       "@type": "PostalAddress",
       streetAddress: company.address.street,
@@ -27,17 +30,29 @@ export function organizationSchema() {
       addressRegion: company.address.region,
       addressCountry: company.address.country,
     },
+
     geo: {
       "@type": "GeoCoordinates",
       latitude: company.geo.lat,
       longitude: company.geo.lng,
     },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "08:00",
-      closes: "18:00",
-    },
+
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "08:00",
+        closes: "18:00",
+      },
+    ],
+
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -46,35 +61,18 @@ export function organizationSchema() {
         areaServed: "AE",
         availableLanguage: ["English", "Arabic"],
       },
-      {
-        "@type": "ContactPoint",
-        telephone: company.emergency.e164,
-        contactType: "emergency",
-        hoursAvailable: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: "00:00",
-          closes: "23:59",
-        },
-      },
     ],
+
     areaServed: {
       "@type": "City",
       name: "Dubai",
-      containedInPlace: { "@type": "Country", name: "United Arab Emirates" },
     },
+
     knowsAbout: services.map((s) => s.name),
+
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Demolition services in Dubai",
+      name: "Demolition and Excavation Services",
       itemListElement: services.map((s) => ({
         "@type": "Offer",
         itemOffered: {
@@ -95,13 +93,9 @@ export function websiteSchema() {
     name: company.brand,
     publisher: { "@id": orgId },
     inLanguage: "en-AE",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/faq?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
+
 
 export function faqSchema(items: { q: string; a: string }[] = faqs) {
   return {
@@ -160,7 +154,7 @@ export function articleSchema(guide: Guide) {
     "@type": "Article",
     headline: guide.h1,
     description: guide.description,
-    dateModified: "2026-09-01",
+    dateModified: guide.updated,
     author: { "@id": orgId },
     publisher: { "@id": orgId },
     mainEntityOfPage: `${SITE_URL}/guides/${guide.slug}`,
