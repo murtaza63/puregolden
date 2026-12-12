@@ -20,12 +20,12 @@ export const Route = createFileRoute("/")({
     meta: [
       {
         title:
-          "Demolition Company in Dubai | DM Approved Contractor – Pure Golden",
+          "Demolition Company in Dubai | Pure Golden Demolition",
       },
       {
         name: "description",
         content:
-          "Looking for a demolition company in Dubai? Pure Golden provides villa, building and industrial demolition, excavation, concrete breaking and site clearance. Contact us for a quotation.",
+          "Demolition company in Dubai for villa, building and industrial projects. Pure Golden provides controlled demolition, excavation, permits and site clearance.",
       },
       {
         name: "robots",
@@ -52,6 +52,18 @@ export const Route = createFileRoute("/")({
       {
         property: "og:site_name",
         content: "Pure Golden Wrecking & Demolition Works LLC",
+      },
+      {
+        property: "og:image",
+        content: "https://puregoldendemolition.com/images/hero.jpg",
+      },
+      {
+        property: "og:image:alt",
+        content: "Pure Golden demolition services in Dubai",
+      },
+      {
+        name: "twitter:image",
+        content: "https://puregoldendemolition.com/images/hero.jpg",
       },
       {
         name: "twitter:card",
@@ -152,7 +164,20 @@ function Home() {
         <h2 className="mt-3 max-w-3xl text-3xl sm:text-5xl">
           Who is Pure Golden Demolition?
         </h2>
-        <DirectAnswer className="mt-8">{company.description}</DirectAnswer>
+        <DirectAnswer className="mt-8">Pure Golden Wrecking & Demolition Works LLC is a
+          Dubai-based demolition contractor specializing in
+          villa demolition, building demolition, commercial
+          demolition, industrial demolition, excavation and
+          site clearance.
+
+          We coordinate demolition permits, authority NOCs,
+          utility clearances, controlled demolition and debris
+          disposal to support safe and organized project
+          execution across Dubai.
+
+          Our company holds relevant approvals and registrations
+          with Dubai Municipality, DDA, DEWA, RTA and Trakhees,
+          subject to the applicable project requirements.</DirectAnswer>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {whyUs.map((w) => (
             <article key={w.title} className="border-t border-border pt-5">
