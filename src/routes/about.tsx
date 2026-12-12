@@ -23,7 +23,7 @@ export const Route = createFileRoute("/about")({
 });
 
 const answer =
-  "Pure Golden Wrecking & Demolition Works LLC is a licensed demolition contractor based at Office M-02, Al Mateen, Dubai. The company provides villa, building, industrial, partial and interior demolition, excavation, concrete cutting, and site clearance, with support for Dubai Municipality, DDA, and Trakhees permit files and DEWA disconnection.";
+  "Pure Golden Wrecking & Demolition Works LLC is a licensed demolition contractor based at 67 Al Mateena St - Al Muteena - Deira - Dubai. The company provides villa, building, industrial, partial and interior demolition, excavation, concrete cutting, and site clearance, with support for Dubai Municipality, DDA, and Trakhees permit files and DEWA disconnection.";
 
 function About() {
   return (

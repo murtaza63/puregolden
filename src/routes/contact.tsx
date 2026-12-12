@@ -30,7 +30,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const answer =
-  "Contact Pure Golden Wrecking & Demolition Works LLC at Office M-02, Al Mateen, Dubai, UAE. Call +971 50 748 5948, email info@puregoldendemolition.com, or send the form with plot location and structure type. Hours are Monday–Saturday 08:00–18:00. Emergency demolition: +971 50 594 7422, 24/7.";
+  "Contact Pure Golden Wrecking & Demolition Works LLC at 67 Al Mateena St - Al Muteena - Deira - Dubai, UAE. Call +971 50 748 5948, email info@puregoldendemolition.com, or send the form with plot location and structure type. Hours are Monday–Saturday 08:00–18:00. Emergency demolition: +971 50 594 7422, 24/7.";
 
 function Contact() {
   const [sent, setSent] = useState(false);

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       {
-        title: "Demolition Services in Dubai | Villa, Building, Industrial | Pure Golden",
+        title: "Demolition Services in Dubai | Villa, Building, Industrial | Pure Golden Demolition",
       },
       {
         name: "description",

@@ -22,7 +22,7 @@ export const company = {
     region: "Dubai",
     country: "AE",
     countryName: "United Arab Emirates",
-    display: "Office M-02, Al Mateena, Dubai, UAE",
+    display: "67 Al Mateena St - Al Muteena - Deira - Dubai, UAE",
   },
   hours: "Monday–Saturday 08:00–18:00",
   hoursSchema: ["Mo-Sa 08:00-18:00"],
