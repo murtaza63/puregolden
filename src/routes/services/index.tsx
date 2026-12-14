@@ -9,12 +9,12 @@ export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       {
-        title: "Demolition Services in Dubai | Villa, Building, Industrial | Pure Golden Demolition",
+        title: "Demolition Services in Dubai | Pure Golden Wrecking & Demolition Works LLC",
       },
       {
         name: "description",
         content:
-          "Demolition services in Dubai: villa demolition, building demolition, industrial demolition, partial and interior strip-out, excavation, concrete cutting, and site clearance.",
+          "DM, DDA & Trakhees-approved demolition company in Dubai. Pure Golden Wrecking & Demolition Works LLC provides villa, building & industrial demolition, permits, and site clearance.",
       },
     ],
   }),

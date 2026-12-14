@@ -17,8 +17,8 @@ export const company = {
   emergency: { e164: "+971505947422", display: "+971 50 594 7422" },
   whatsapp: "971505947422",
   address: {
-    street: "Office M-02, Al Mateena",
-    locality: "Dubai",
+    street: "67 Al Mateena St, Office M-02, Al Muteena",
+    locality: "Deira, Dubai",
     region: "Dubai",
     country: "AE",
     countryName: "United Arab Emirates",
@@ -26,9 +26,13 @@ export const company = {
   },
   hours: "Monday–Saturday 08:00–18:00",
   hoursSchema: ["Mo-Sa 08:00-18:00"],
-  geo: { lat: 25.2048, lng: 55.2708 },
+  geo: { lat: 25.2719, lng: 55.3183 },
   priceRange: "$$",
-  sameAs: [SITE_URL],
+  sameAs: [SITE_URL,
+    "https://www.facebook.com/PuregoldenDemolition/",
+    "https://share.google/19sHVt5e2llBVGz4E",
+    "https://2gis.ae/dubai/firm/70000001079846944",
+  ],
 } as const;
 
 export const nav = [

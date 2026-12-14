@@ -8,20 +8,21 @@ import type { Service } from "@/data/services";
 const orgId = `${SITE_URL}/#organization`;
 const siteId = `${SITE_URL}/#website`;
 
-
 export function organizationSchema() {
   return {
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "GeneralContractor"],
     "@id": orgId,
     name: company.legalName,
     alternateName: [company.brand, company.short],
+    description: company.description,
     url: SITE_URL,
+    logo: `${SITE_URL}/images/PG_Logo.svg`,
+    image: `${SITE_URL}/images/hero.jpg`,
     email: company.email,
     telephone: company.phones[0].e164,
-    image: `${SITE_URL}/images/hero.jpg`,
-
-    // Replace with your actual crawlable square company logo URL.
-    // Google recommends a high-quality logo image.
+    priceRange: company.priceRange,
+    hasMap: "https://share.google",
+    sameAs: company.sameAs,
 
     address: {
       "@type": "PostalAddress",
@@ -53,22 +54,27 @@ export function organizationSchema() {
       },
     ],
 
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: company.phones[0].e164,
-        contactType: "sales",
-        areaServed: "AE",
-        availableLanguage: ["English", "Arabic"],
-      },
-    ],
+    contactPoint: company.phones.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.e164,
+      contactType: phone.label === "Office" ? "customer service" : "sales",
+      areaServed: "AE",
+      availableLanguage: ["English", "Arabic"],
+    })),
 
     areaServed: {
       "@type": "City",
       name: "Dubai",
     },
 
-    knowsAbout: services.map((s) => s.name),
+    knowsAbout: [
+      "Villa Demolition in Dubai",
+      "Building Demolition in Dubai",
+      "Industrial Demolition in Dubai",
+      "Dubai Municipality Demolition Permits",
+      "DDA & Trakhees Demolition NOCs",
+      ...services.map((s) => s.name),
+    ],
 
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -95,7 +101,6 @@ export function websiteSchema() {
     inLanguage: "en-AE",
   };
 }
-
 
 export function faqSchema(items: { q: string; a: string }[] = faqs) {
   return {

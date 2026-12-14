@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, MapPin, Shield, Siren } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Shield, Siren, Star, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DirectAnswer } from "@/components/seo/direct-answer";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -20,12 +20,12 @@ export const Route = createFileRoute("/")({
     meta: [
       {
         title:
-          "Demolition Company in Dubai | Pure Golden Demolition",
+          "Demolition Company in Dubai | Pure Golden Wrecking & Demolition Works LLC",
       },
       {
         name: "description",
         content:
-          "Demolition company in Dubai for villa, building and industrial projects. Pure Golden provides controlled demolition, excavation, permits and site clearance.",
+          "DM, DDA & Trakhees-approved demolition company in Dubai. Pure Golden Wrecking & Demolition Works LLC provides villa, building & industrial demolition, permits, and site clearance.",
       },
       {
         name: "robots",
@@ -143,10 +143,10 @@ function Home() {
       <section className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           {[
-            { icon: Shield, t: "Licensed in Dubai", d: "DM / DDA / Trakhees plots" },
-            { icon: Clock, t: "Mon–Sat 08:00–18:00", d: "Site hours by permit" },
+            { icon: Star, t: "5.0 ★ Google Rated", d: "DM / DDA / Trakhees approved" },
+            { icon: Wrench, t: "Own Demolition Fleet", d: "Excavators, breakers & concrete saws" },
             { icon: Siren, t: "24/7 emergency", d: company.emergency.display },
-            { icon: MapPin, t: "Al Mateena, Dubai", d: "Work across the emirate" },
+            { icon: MapPin, t: "Al Muteena, Deira, Dubai", d: "Serving all Dubai communities" },
           ].map((item) => (
             <div key={item.t} className="flex items-start gap-3">
               <item.icon className="mt-0.5 size-4 text-gold" />
