@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, MapPin, Shield, Siren, Star, Wrench } from "lucide-react";
+import { ArrowRight, MapPin, Siren, Star, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DirectAnswer } from "@/components/seo/direct-answer";
 import { JsonLd } from "@/components/seo/json-ld";
