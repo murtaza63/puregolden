@@ -8,13 +8,19 @@ name: Puregolden CI
   pull_request:
     branches:
       - master
+  schedule:
+    - cron: "30 2 * * 1"
 
 permissions:
   contents: read
 
+concurrency:
+  group: puregolden-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality-checks:
-    name: Code Quality Checks
+    name: Code Quality & Security Checks
     runs-on: ubuntu-latest
 
     steps:
@@ -30,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: NPM Security Audit
+        run: npm audit --audit-level=moderate
+
       - name: TypeScript type checking
         run: npm run typecheck
 
@@ -38,4 +47,3 @@ jobs:
 
       - name: Run tests
         run: npm test
-
